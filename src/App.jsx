@@ -25,8 +25,24 @@ function App() {
   return (
     <div className="app-container">
       <Helmet>
-        <title>Archekon - Pracownia Archeologiczno-Konserwatorska | Nadzory</title>
-        <meta name="description" content="Archekon - profesjonalne nadzory archeologiczne i badania ratownicze. Paweł Rozwód. Obszar: dolnośląskie i opolskie." />
+        <title>Archekon - Pracownia Archeologiczno-Konserwatorska | Nadzory Archeologiczne</title>
+        <meta name="description" content="Archekon - profesjonalne nadzory archeologiczne i badania ratownicze. Mgr Paweł Rozwód. Kompleksowa obsługa inwestycji, krótki czas realizacji. Obszar dolnośląskie i opolskie." />
+        <meta name="keywords" content="archeologia, nadzory archeologiczne, badania archeologiczne, wykopaliska archeologiczne, opinia konserwatorska, nadzór konserwatorski, archeolog dolnośląskie, archeolog opolskie, Bierutów" />
+        <link rel="canonical" href="https://www.archekon.pl/" />
+        
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.archekon.pl/" />
+        <meta property="og:title" content="Archekon - Pracownia Archeologiczno-Konserwatorska" />
+        <meta property="og:description" content="Profesjonalne nadzory archeologiczne i badania ratownicze. Mgr Paweł Rozwód. Sprawny przebieg inwestycji." />
+        <meta property="og:image" content="https://www.archekon.pl/assets/medieval_ruins.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://www.archekon.pl/" />
+        <meta property="twitter:title" content="Archekon - Pracownia Archeologiczno-Konserwatorska" />
+        <meta property="twitter:description" content="Profesjonalne nadzory archeologiczne i badania ratownicze na obszarze dolnośląskiego i opolskiego." />
+        <meta property="twitter:image" content="https://www.archekon.pl/assets/medieval_ruins.png" />
       </Helmet>
       <BackgroundGL />
       <Header scrolled={scrolled} />

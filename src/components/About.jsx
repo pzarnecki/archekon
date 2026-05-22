@@ -1,5 +1,6 @@
 import { Compass, Clock, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
+import aboutExcavation from '../assets/about_excavation.png';
 import './About.css';
 
 const About = () => {
@@ -16,7 +17,7 @@ const About = () => {
           >
             <div className="about-image-decoration"></div>
             <img 
-              src="https://images.unsplash.com/photo-1549463378-43dafacd94a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+              src={aboutExcavation} 
               alt="Wykopaliska archeologiczne" 
               className="about-image"
             />

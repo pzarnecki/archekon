@@ -1,23 +1,34 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Lightbox from 'yet-another-react-lightbox';
+import 'yet-another-react-lightbox/styles.css';
 import './Gallery.css';
 
+// Import wygenerowanych profesjonalnych zdjęć
+import excavationGrid from '../assets/excavation_grid.png';
+import medievalRuins from '../assets/medieval_ruins.png';
+import archeologicalDocumentation from '../assets/archeological_documentation.png';
+import artifactUncovering from '../assets/artifact_uncovering.png';
+
 const Gallery = () => {
+  const [index, setIndex] = useState(-1);
+
   const images = [
     {
-      url: "https://images.unsplash.com/photo-1549463378-43dafacd94a0?q=80&w=800&auto=format&fit=crop",
-      alt: "Wykopaliska terenowe - detale"
+      src: excavationGrid,
+      alt: "Prace wykopaliskowe i siatka pomiarowa w terenie"
     },
     {
-      url: "https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?q=80&w=800&auto=format&fit=crop",
-      alt: "Starożytne ruiny podczas inwentaryzacji"
+      src: medievalRuins,
+      alt: "Odsłonięte murowane fundamenty historycznych budowli"
     },
     {
-      url: "https://images.unsplash.com/photo-1589810264340-0ce27e21af43?q=80&w=800&auto=format&fit=crop",
-      alt: "Prace dokumentacyjne w terenie"
+      src: archeologicalDocumentation,
+      alt: "Sporządzanie profesjonalnej rysunkowej dokumentacji polowej"
     },
     {
-      url: "https://images.unsplash.com/photo-1541299978647-7ee95c52c2ad?q=80&w=800&auto=format&fit=crop",
-      alt: "Badania ratownicze przy inwestycji"
+      src: artifactUncovering,
+      alt: "Precyzyjne oczyszczanie zabytkowej ceramiki z warstwy ziemi"
     }
   ];
 
@@ -36,16 +47,17 @@ const Gallery = () => {
         </motion.div>
 
         <div className="gallery-grid">
-          {images.map((img, index) => (
+          {images.map((img, i) => (
             <motion.div 
               className="gallery-item" 
-              key={index}
+              key={i}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
+              onClick={() => setIndex(i)}
             >
-              <img src={img.url} alt={img.alt} className="gallery-img" />
+              <img src={img.src} alt={img.alt} className="gallery-img" />
               <div className="gallery-overlay">
                 <span className="gallery-caption">{img.alt}</span>
               </div>
@@ -53,6 +65,13 @@ const Gallery = () => {
           ))}
         </div>
       </div>
+
+      <Lightbox
+        open={index >= 0}
+        close={() => setIndex(-1)}
+        index={index}
+        slides={images}
+      />
     </section>
   );
 };
