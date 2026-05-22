@@ -9,10 +9,12 @@ import Footer from './components/Footer';
 import Gallery from './components/Gallery';
 import BackgroundGL from './components/BackgroundGL';
 import CookieBanner from './components/CookieBanner';
+import Preloader from './components/Preloader';
 import './App.css';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [preloaderActive, setPreloaderActive] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,8 +24,21 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Manage body scroll lock while preloader is active
+  useEffect(() => {
+    if (preloaderActive) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [preloaderActive]);
+
   return (
     <div className="app-container">
+      <Preloader onComplete={() => setPreloaderActive(false)} />
       <Helmet>
         <title>Archekon - Pracownia Archeologiczno-Konserwatorska | Nadzory Archeologiczne</title>
         <meta name="description" content="Archekon - profesjonalne nadzory archeologiczne i badania ratownicze. Mgr Paweł Rozwód. Kompleksowa obsługa inwestycji, krótki czas realizacji. Obszar dolnośląskie i opolskie." />
