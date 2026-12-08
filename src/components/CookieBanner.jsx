@@ -9,8 +9,7 @@ const CookieBanner = () => {
   useEffect(() => {
     const hasAccepted = localStorage.getItem('cookiesAccepted');
     if (!hasAccepted) {
-      // Pokaż baner z opóźnieniem
-      const timer = setTimeout(() => setIsVisible(true), 1500);
+      const timer = setTimeout(() => setIsVisible(true), 1200);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -23,28 +22,34 @@ const CookieBanner = () => {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div 
+        <motion.aside
           className="cookie-banner"
-          initial={{ y: 100, opacity: 0 }}
+          aria-label="Informacja o pamięci lokalnej przeglądarki"
+          initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 150, opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          exit={{ y: 100, opacity: 0 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
         >
           <div className="cookie-content">
             <p>
-              Nasza strona korzysta z plików cookies w celu analizy ruchu i zapewnienia poprawnego działania serwisu. 
-              Dalsze korzystanie z witryny oznacza wyrażenie zgody na ich użycie zgodnie z naszą polityką prywatności.
+              Strona wykorzystuje techniczną pamięć przeglądarki wyłącznie w celu prawidłowego działania serwisu
+              i zapamiętania Twoich ustawień (bez zewnętrznych skryptów śledzących i reklamowych).
             </p>
             <div className="cookie-buttons">
-              <button onClick={handleAccept} className="btn-primary cookie-btn">
+              <button type="button" onClick={handleAccept} className="btn-primary cookie-btn">
                 Rozumiem i akceptuję
               </button>
-              <button onClick={() => setIsVisible(false)} className="cookie-close" aria-label="Zamknij">
-                <X size={20} />
+              <button
+                type="button"
+                onClick={() => setIsVisible(false)}
+                className="cookie-close"
+                aria-label="Zamknij komunikat"
+              >
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
           </div>
-        </motion.div>
+        </motion.aside>
       )}
     </AnimatePresence>
   );

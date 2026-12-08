@@ -1,76 +1,72 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
+import heroAvif from '../assets/hero_stratigraphy.avif';
+import heroWebp from '../assets/hero_stratigraphy.webp';
+import heroMobileWebp from '../assets/hero_stratigraphy_mobile.webp';
 import './Hero.css';
 
 const Hero = () => {
   return (
     <section className="hero" id="home">
-      <div className="hero-overlay"></div>
+      <picture className="hero-bg-picture" aria-hidden="true">
+        <source type="image/avif" srcSet={heroAvif} />
+        <source media="(max-width: 639px)" type="image/webp" srcSet={heroMobileWebp} />
+        <img
+          src={heroWebp}
+          alt=""
+          width="1280"
+          height="962"
+          fetchPriority="high"
+          decoding="async"
+          className="hero-bg-img"
+        />
+      </picture>
+      <div className="hero-overlay" aria-hidden="true" />
+
       <div className="container hero-container">
-        <motion.div 
+        <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0.01, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.span 
-            className="hero-subtitle"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Pracownia Archeologiczno-Konserwatorska
-          </motion.span>
-          <motion.h1 
-            className="hero-title"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            Odkrywamy przeszłość,<br />budujemy przyszłość
-          </motion.h1>
-          <motion.p 
-            className="hero-description"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Profesjonalne nadzory archeologiczne i badania ratownicze. 
-            Zadbamy o archeologię na Twojej inwestycji szybko i sprawnie.
-          </motion.p>
-          <motion.div 
-            className="hero-actions"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-          >
-            <a href="#services" className="btn-primary">
-              Nasza Oferta <ArrowRight size={20} />
+          <span className="hero-subtitle">
+            Pracownia Archeologiczno-Konserwatorska • Paweł Rozwód
+          </span>
+
+          <h1 className="hero-title">
+            Nadzory i badania archeologiczne dla inwestycji
+          </h1>
+
+          <p className="hero-description">
+            Kompleksowa obsługa konserwatorska budów na terenie województwa dolnośląskiego i opolskiego.
+            Prowadzimy formalności z WUOZ, nadzory ziemne oraz badania ratownicze sprawnie i bez wstrzymywania harmonogramu prac.
+          </p>
+
+          <div className="hero-actions">
+            <a href="#contact" className="btn-primary">
+              Zapytaj o wycenę <ArrowRight size={19} aria-hidden="true" />
             </a>
-            <a href="#contact" className="btn-outline hero-btn-outline">
-              Skontaktuj się
+            <a href="tel:+48535189289" className="btn-outline hero-btn-outline">
+              <Phone size={18} aria-hidden="true" />
+              Zadzwoń: 535 189 289
             </a>
-          </motion.div>
-          
-          <motion.div 
-            className="hero-features-bar"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-          >
+          </div>
+
+          <div className="hero-features-bar">
+            <div className="hero-feature">
+              <span className="hero-feature-title">Wrocław, Kobierzyce, Bierutów</span>
+              <span className="hero-feature-desc">Hale logistyczne, osiedla i domy jednorodzinne</span>
+            </div>
             <div className="hero-feature">
               <span className="hero-feature-title">Dolnośląskie i Opolskie</span>
-              <span className="hero-feature-desc">Lokalny zasięg pełnych usług</span>
+              <span className="hero-feature-desc">Długołęka, Wołczyn, Lewin Brzeski i cały region</span>
             </div>
             <div className="hero-feature">
-              <span className="hero-feature-title">Nadzory i Badania</span>
-              <span className="hero-feature-desc">Kompleksowa dokumentacja</span>
+              <span className="hero-feature-title">Pełna procedura WUOZ</span>
+              <span className="hero-feature-desc">Od wniosku o pozwolenie po sprawozdanie końcowe</span>
             </div>
-            <div className="hero-feature">
-              <span className="hero-feature-title">Szybka Realizacja</span>
-              <span className="hero-feature-desc">Bez opóźnień inwestycji</span>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

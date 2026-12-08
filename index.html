@@ -2,35 +2,188 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Archekon - Pracownia Archeologiczno-Konserwatorska. Nadzory archeologiczne i badania ratownicze. Paweł Rozwód. Obszar dolnośląskie i opolskie." />
-    <meta name="keywords" content="archeologia, nadzór archeologiczny, badania ratownicze, wykopaliska, pracownia archeologiczna, Bierutów, dolnośląskie, Paweł Rozwód" />
-    <meta name="author" content="Paweł Rozwód" />
-    
-    <!-- Open Graph / Facebook -->
+
+    <title>Archekon – Nadzory i Badania Archeologiczne | Dolny Śląsk i Opolszczyzna</title>
+    <meta
+      name="description"
+      content="Pracownia Archeologiczno-Konserwatorska Archekon – Paweł Rozwód. Nadzory archeologiczne nad budową, badania ratownicze i wnioski do WUOZ. Wrocław, Bierutów, Dolny Śląsk i Opolskie. Tel. 535 189 289."
+    />
+    <meta
+      name="keywords"
+      content="nadzór archeologiczny, badania archeologiczne, badania ratownicze, archeolog Wrocław, archeolog Dolny Śląsk, archeolog Opolskie, Bierutów, Kobierzyce, Długołęka, pozwolenie konserwatorskie WUOZ, Archekon, Paweł Rozwód"
+    />
+    <meta name="author" content="Paweł Rozwód – Archekon" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://archekon.pl/" />
+    <link rel="alternate" type="text/plain" title="Informacje dla agentów AI (llms.txt)" href="https://archekon.pl/llms.txt" />
+    <meta name="theme-color" content="#161a1e" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.archekon.pl/" />
-    <meta property="og:title" content="Archekon - Pracownia Archeologiczno-Konserwatorska" />
-    <meta property="og:description" content="Profesjonalne nadzory archeologiczne i badania ratownicze. Paweł Rozwód. Szybka realizacja na obszarze dolnośląskiego i opolskiego." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Archekon – Pracownia Archeologiczno-Konserwatorska" />
+    <meta property="og:url" content="https://archekon.pl/" />
+    <meta property="og:title" content="Archekon – Nadzory i Badania Archeologiczne dla Inwestycji" />
+    <meta
+      property="og:description"
+      content="Kompleksowa obsługa archeologiczna inwestycji budowlanych (hale, osiedla, sieci wod-kan, domy). Dolny Śląsk i Opolszczyzna. Sprawnie i bez przestojów."
+    />
+    <meta property="og:image" content="https://archekon.pl/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Archekon – Pracownia Archeologiczno-Konserwatorska Paweł Rozwód" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.archekon.pl/" />
-    <meta property="twitter:title" content="Archekon - Pracownia Archeologiczno-Konserwatorska" />
-    <meta property="twitter:description" content="Profesjonalne nadzory archeologiczne, badania ratownicze i wykopaliska. Bierutów, dolnośląskie, opolskie." />
-    <meta property="twitter:image" content="https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://archekon.pl/" />
+    <meta name="twitter:title" content="Archekon – Nadzory i Badania Archeologiczne | Dolny Śląsk i Opolskie" />
+    <meta
+      name="twitter:description"
+      content="Nadzory archeologiczne, badania ratownicze i formalności WUOZ bez wstrzymywania budowy. Tel. +48 535 189 289."
+    />
+    <meta name="twitter:image" content="https://archekon.pl/og-image.jpg" />
 
-    <link rel="canonical" href="https://www.archekon.pl/" />
-    <meta name="theme-color" content="#121518" />
-
-    <title>Archekon - Pracownia Archeologiczno-Konserwatorska | Nadzory Archeologiczne</title>
-    
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Schema.org JSON-LD for Search Engines & AI Agents) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://archekon.pl/#organization",
+            "name": "Archekon – Pracownia Archeologiczno-Konserwatorska Paweł Rozwód",
+            "alternateName": "Archekon",
+            "url": "https://archekon.pl/",
+            "image": "https://archekon.pl/og-image.jpg",
+            "telephone": "+48535189289",
+            "email": "biuro@archekon.pl",
+            "taxID": "9111855695",
+            "vatID": "PL9111855695",
+            "priceRange": "$$",
+            "founder": {
+              "@type": "Person",
+              "name": "Paweł Rozwód"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ul. Żeromskiego 4B",
+              "postalCode": "56-420",
+              "addressLocality": "Bierutów",
+              "addressRegion": "Dolnośląskie",
+              "addressCountry": "PL"
+            },
+            "areaServed": [
+              { "@type": "AdministrativeArea", "name": "Województwo dolnośląskie" },
+              { "@type": "AdministrativeArea", "name": "Województwo opolskie" },
+              { "@type": "City", "name": "Wrocław" },
+              { "@type": "City", "name": "Bierutów" },
+              { "@type": "City", "name": "Kobierzyce" },
+              { "@type": "City", "name": "Długołęka" },
+              { "@type": "City", "name": "Oleśnica" },
+              { "@type": "City", "name": "Oława" },
+              { "@type": "City", "name": "Wołczyn" },
+              { "@type": "City", "name": "Lewin Brzeski" },
+              { "@type": "City", "name": "Brzeg" },
+              { "@type": "City", "name": "Opole" }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Usługi archeologiczno-konserwatorskie",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Analizy archeologiczne terenu i formalności WUOZ",
+                    "description": "Weryfikacja MPZP i stref ochrony konserwatorskiej, przygotowanie wniosków i uzyskiwanie pozwoleń konserwatorskich na badania."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Nadzory archeologiczne nad budową",
+                    "description": "Stałe i doraźne nadzory archeologiczne nad robotami ziemnymi, budową sieci wod-kan, dróg oraz domów jednorodzinnych."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Ratownicze badania wykopaliskowe",
+                    "description": "Wyprzedzające i ratownicze badania wykopaliskowe oraz badania architektoniczno-archeologiczne pod hale logistyczne, przemysłowe i osiedla mieszkaniowe."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Dokumentacja konserwatorska i sprawozdania końcowe",
+                    "description": "Dokumentacja polowa rysunkowa, fotograficzna i opisowa, konserwacja pozyskanych zabytków oraz opracowanie sprawozdań końcowych do odbioru inwestycji."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://archekon.pl/#website",
+            "url": "https://archekon.pl/",
+            "name": "Archekon – Pracownia Archeologiczno-Konserwatorska",
+            "inLanguage": "pl-PL",
+            "publisher": { "@id": "https://archekon.pl/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://archekon.pl/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Kiedy inwestor musi zapewnić nadzór lub badania archeologiczne?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Obowiązek powstaje, gdy działka leży w strefie ochrony konserwatorskiej zapisanej w Miejscowym Planie Zagospodarowania Przestrzennego (MPZP), w pobliżu zewidencjonowanego stanowiska archeologicznego lub gdy nakazuje to decyzja o warunkach zabudowy bądź opinia Wojewódzkiego Urzędu Ochrony Zabytków (WUOZ)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy nadzór archeologiczny wstrzymuje prace koparki i opóźnia budowę?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "W zdecydowanej większości przypadków nadzór prowadzony jest równolegle z planowymi robotami ziemnymi wykonawcy. Archeolog dokumentuje profil wykopu na bieżąco, dzięki czemu sprzęt budowlany pracuje zgodnie z harmonogramem, a koszty badań pozostają przewidywalne."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Kto składa wniosek o pozwolenie konserwatorskie na badania?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Przygotowujemy kompletny wniosek wraz z programem badań oraz wymaganymi załącznikami mapowymi w imieniu inwestora i prowadzimy sprawę przed Dolnośląskim lub Opolskim Wojewódzkim Konserwatorem Zabytków."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Na jakim obszarze realizujecie nadzory i wykopaliska?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Działamy mobilnie na terenie całego województwa dolnośląskiego i opolskiego — regularnie obsługujemy inwestycje m.in. we Wrocławiu, Kobierzycach, Długołęce, Bierutowie, Oleśnicy, Oławie, Wołczynie, Lewinie Brzeskim, Brzegu oraz Opolu."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

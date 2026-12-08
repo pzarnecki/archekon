@@ -16,9 +16,9 @@ Najnowsza wersja najpopularniejszej na świecie biblioteki do budowy interfejsó
 Superszybki "kompilator" kodu nowej generacji.
 * **Co to daje klientowi?** Błyskawiczne ładowanie strony. Vite optymalizuje wszystkie obrazy, skrypty i pliki stylów tak, aby ważyły jak najmniej i ładowały się błyskawicznie na urządzeniach mobilnych i na słabszych połączeniach internetowych.
 
-### 3. **Three.js & Vanta.js** (Efekty 3D i interakcja)
-Zaawansowane biblioteki do renderowania grafiki 3D (WebGL) bezpośrednio w przeglądarce, bez potrzeby instalowania jakichkolwiek wtyczek.
-* **Co to daje klientowi?** Efekt "WOW". Strona wyróżnia się na tle konkurencji dzięki subtelnemu, interaktywnemu tłu, które reaguje na ruchy myszki użytkownika. Buduje to wizerunek nowoczesnej, profesjonalnej i dbającej o detale firmy.
+### 3. **Natywny Canvas 2D** (Subtelne tło cząsteczkowe)
+Ultralekki, autorski silnik cząsteczek 2D renderowany bezpośrednio w przeglądarce bez ciężkich bibliotek 3D.
+* **Co to daje klientowi?** Elegancki efekt wizualny przy zerowym obciążeniu transferu i baterii smartfona (z automatycznym poszanowaniem ustawień systemowych `prefers-reduced-motion`).
 
 ### 4. **Framer Motion** (Animacje)
 Profesjonalna biblioteka do tworzenia płynnych, "kinematograficznych" animacji wprowadzających (np. elementy pojawiające się podczas przewijania ekranu).

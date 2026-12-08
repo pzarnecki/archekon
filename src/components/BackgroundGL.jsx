@@ -1,61 +1,111 @@
-import { useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-
-function Dust() {
-  const ref = useRef()
-  const particlesCount = 800;
-  
-  // Fixed positions array once
-  const positions = useRef(new Float32Array(particlesCount * 3)).current
-  
-  if (positions[0] === 0) { // initialize once
-    for(let i=0; i < particlesCount * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 15 // Spread across -7.5 to 7.5
-    }
-  }
-
-  useFrame((state, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x -= delta * 0.05
-      ref.current.rotation.y -= delta * 0.03
-    }
-  })
-  
-  return (
-    <points ref={ref}>
-      <bufferGeometry>
-        <bufferAttribute 
-          attach="attributes-position"
-          count={positions.length / 3}
-          array={positions}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial 
-        size={0.03} 
-        color="#c2884a" 
-        sizeAttenuation={true} 
-        transparent={true} 
-        opacity={0.3} 
-      />
-    </points>
-  )
-}
+import { useEffect, useRef } from 'react';
 
 export default function BackgroundGL() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = mediaQuery.matches;
+    let animationFrameId = null;
+
+    const particles = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: -0.00008 - Math.random() * 0.00016,
+      alpha: 0.12 + Math.random() * 0.2,
+    }));
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (animate) => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of particles) {
+        if (animate) {
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(194, 136, 74, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      if (animate && !document.hidden) {
+        animationFrameId = window.requestAnimationFrame(() => drawFrame(true));
+      }
+    };
+
+    resize();
+    if (reducedMotion) {
+      drawFrame(false);
+    } else {
+      drawFrame(true);
+    }
+
+    const handleResize = () => {
+      resize();
+      if (reducedMotion) drawFrame(false);
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden && animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      } else if (!document.hidden && !reducedMotion && !animationFrameId) {
+        drawFrame(true);
+      }
+    };
+
+    const handleMotionChange = (e) => {
+      reducedMotion = e.matches;
+      if (reducedMotion && animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        drawFrame(false);
+      } else if (!reducedMotion && !animationFrameId) {
+        drawFrame(true);
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibility);
+    mediaQuery.addEventListener('change', handleMotionChange);
+
+    return () => {
+      if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      mediaQuery.removeEventListener('change', handleMotionChange);
+    };
+  }, []);
+
   return (
-    <div style={{ 
-      position: 'fixed', 
-      top: 0, 
-      left: 0, 
-      width: '100%', 
-      height: '100%', 
-      zIndex: -10, 
-      pointerEvents: 'none' 
-    }}>
-      <Canvas camera={{ position: [0, 0, 2] }}>
-        <Dust />
-      </Canvas>
-    </div>
-  )
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 0,
+        pointerEvents: 'none',
+      }}
+    />
+  );
 }
